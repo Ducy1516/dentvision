@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DentVision - Gán nhãn răng</title>
+<style>
+:root{--bg:#eef3f7;--ink:#162a3b;--muted:#536577;--blue:#075e88;--blue2:#e4f2f8;--line:#dce5ed;--green:#087b61;--shadow:0 2px 8px #17394f0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:7px;cursor:pointer;min-height:34px;padding:7px 11px;font-weight:600;white-space:nowrap}button:hover:not(:disabled){border-color:var(--blue);background:var(--blue2)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7dc7ec;outline-offset:1px}button:disabled{opacity:.42;cursor:not-allowed}.primary{background:var(--blue);border-color:var(--blue);color:white}.primary:hover:not(:disabled){background:#064c70;color:white}.danger{color:#a33138}.subtle{color:var(--muted);font-size:12px}.top{background:white;border-bottom:1px solid var(--line);padding:15px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px}.mark{background:#075e88;color:white;width:37px;height:37px;border-radius:9px;display:grid;place-items:center;font-size:18px;font-weight:800}.brand strong{display:block;font-size:19px;letter-spacing:-.7px}.brand small{color:var(--muted);font-size:12px}.top-actions{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}.wrap{max-width:1800px;margin:auto;padding:16px 20px 30px}.banner{display:flex;align-items:center;gap:14px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:9px;margin-bottom:13px;min-height:48px;box-shadow:var(--shadow)}.banner .progress{width:155px;height:6px;background:#e1e8ef;border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:var(--green);width:0}.status{margin-left:auto;font-size:12px;color:var(--muted);max-width:45%;line-height:1.4}.layout{display:grid;grid-template-columns:190px minmax(0,1fr) 325px;gap:12px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}.panel-title{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:#526576;padding:13px 14px;border-bottom:1px solid var(--line)}.image-list{max-height:72vh;min-height:300px;overflow:auto;padding:8px;display:grid;gap:4px}.image-item{border:1px solid transparent;border-radius:6px;display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 8px;text-align:left;white-space:normal}.image-item.active{background:#e7f2f8;border-color:#b2d7e7;color:#075e88}.image-item .name{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.image-item .count{font-size:11px;color:var(--muted);margin-left:4px;flex-shrink:0}.complete{color:var(--green);font-weight:800}.main-header{padding:11px 13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.main-header strong{margin-right:auto;overflow-wrap:anywhere}.nav{display:flex;gap:5px}.toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 12px;background:#f8fafc;border-bottom:1px solid var(--line)}.mode.active{background:#dceef7;border-color:#87bfd7;color:#075e88}.sep{width:1px;height:24px;background:var(--line);margin:0 3px}.zoom-label{min-width:40px;text-align:center;font-size:12px}.viewport{overflow:auto;background:#0e171e;min-height:330px;max-height:65vh;position:relative;display:block;padding:10px}.viewport .empty{display:grid;place-items:center;min-height:320px;color:#bacbd7;text-align:center;padding:20px}.empty strong{display:block;font-size:17px;color:#f1f7fa;margin-bottom:8px}.empty button{margin-top:16px}.canvas-holder{width:max-content;margin:0 auto;position:relative}canvas{display:block;cursor:crosshair;touch-action:none;max-width:none}canvas.disabled{cursor:default}.viewer-bottom{padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}.viewer-bottom strong{color:var(--blue);margin-right:auto}.side-body{padding:13px}.caption{font-size:12px;font-weight:650;color:var(--muted);margin-bottom:7px}.fdigroup{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}.quadrant{border:1px solid #e0e8ee;padding:6px;border-radius:7px;background:#fafcfd}.quadrant-label{font-size:10px;color:var(--muted);margin-bottom:5px;font-weight:650}.teeth{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}.tooth{padding:5px 0;min-height:30px;border-radius:5px;font-size:12px;font-weight:650}.tooth.marked{background:#def3e9;border-color:#a6cfbd;color:#14634c}.tooth.selected{background:#075e88;border-color:#075e88;color:white;outline:2px solid #83c1dc;outline-offset:1px}.unknown{width:100%;margin-bottom:12px}.unknown.selected{background:#075e88;color:white}.selected-box{display:flex;align-items:center;gap:6px;padding:10px;background:#f0f6fa;border-radius:7px;margin-bottom:10px}.selected-box strong{font-size:15px;color:#075e88}.selected-box span{font-size:12px;color:var(--muted);margin-left:auto}.check{display:flex;align-items:center;gap:7px;font-size:13px;margin:8px 0}.check input{accent-color:var(--blue);height:16px;width:16px}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:12px 0}.metric{padding:8px 5px;border:1px solid var(--line);border-radius:7px;text-align:center}.metric b{font-size:20px;display:block;font-variant-numeric:tabular-nums}.metric small{font-size:10px;color:var(--muted)}.annotations{max-height:220px;overflow:auto;margin:6px 0 12px;display:grid;gap:4px}.annotation{display:grid;grid-template-columns:1fr auto auto;align-items:center;padding:5px 6px;gap:4px;border:1px solid var(--line);border-radius:6px;font-size:12px}.annotation .label{font-weight:700;display:flex;align-items:center;gap:6px}.annotation .dot{width:7px;height:7px;border-radius:50%;background:#00a980}.annotation.uncertain .dot{background:#ed9b35}.annotation button{font-size:11px;min-height:25px;padding:3px 5px}.annotation .type{color:var(--muted);font-size:11px}.annotation.selected-row{outline:2px solid #75afcb}.notes{width:100%;min-height:62px;resize:vertical;border:1px solid #cfdce6;border-radius:6px;padding:8px;color:var(--ink)}.finish{width:100%;margin-top:10px}.finish.done{background:#e3f5ec;border-color:#9bcfbb;color:#12654e}.guide{margin-top:13px;padding:15px 17px;line-height:1.6}.guide summary{font-weight:700;cursor:pointer}.guide ol{padding-left:20px;margin:6px 0}.foot{margin-top:13px;text-align:center;color:var(--muted);font-size:11px}.hidden{display:none!important}.notice{background:#fff3dc;border-radius:6px;color:#74501a;padding:8px 10px;font-size:12px;margin-top:9px}
+@media(max-width:1150px){.layout{grid-template-columns:145px minmax(0,1fr) 290px}.wrap{padding:12px}.side-body{padding:10px}.top{padding:13px}.sep{display:none}}
+@media(max-width:900px){.layout{grid-template-columns:1fr 290px}.left{grid-column:1/-1}.image-list{display:flex;overflow-x:auto;min-height:0;max-height:85px}.image-item{width:110px;min-width:110px}.panel-title{padding:9px 12px}.top-actions{margin-left:0}.banner{flex-wrap:wrap}.status{max-width:100%;margin-left:0}.viewport{max-height:60vh}}
+@media(max-width:650px){.layout{grid-template-columns:1fr}.right{grid-row:auto}.viewer-bottom{align-items:flex-start}.wrap{padding:8px}.top{padding:10px}.top-actions{gap:4px}.top-actions button{font-size:12px}.viewport{min-height:200px}.viewport .empty{min-height:200px}.main-header strong{font-size:12px}}
+/* Named offline annotation sessions */
+.profile-btn{display:flex;align-items:center;gap:7px;max-width:250px;overflow:hidden;text-overflow:ellipsis}
+.profile-btn::before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:#159674}
+.profile-dialog{width:min(460px,calc(100vw - 32px));border:none;border-radius:14px;padding:0;box-shadow:0 18px 80px #081e3b55;color:var(--ink)}
+.profile-dialog::backdrop{background:#15253699;backdrop-filter:blur(2px)}
+.profile-inner{padding:26px}.profile-inner h2{margin:9px 0 6px;font-size:24px;letter-spacing:-.5px}
+.profile-inner p{margin:0 0 18px;line-height:1.55;color:var(--muted)}
+.profile-inner label{display:block;font-size:13px;font-weight:700;margin-bottom:7px}
+.profile-inner input{display:block;width:100%;padding:12px 13px;border:1px solid #b3c5d4;border-radius:7px;min-height:44px;color:var(--ink)}
+.profile-actions{display:flex;gap:9px;margin-top:15px}.profile-actions .primary{flex:1}
+.save-hint{font-size:12px;color:var(--green);white-space:nowrap}.save-hint.warn{color:#a65b0c}.submission-hint{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0 0}
+.image-list{align-content:start}
+.image-item{min-height:40px}
+/* Clear action groups and thumbnail navigation */
+.top-actions{align-items:center;gap:10px}
+.action-group{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.action-group+.action-group{border-left:1px solid var(--line);padding-left:10px}
+.action-group-label{font-size:11px;color:var(--muted);font-weight:650;margin-right:2px}
+.profile-btn{max-width:260px}
+.image-list{gap:8px}
+.image-item{display:block;padding:7px;min-height:0;border:1px solid var(--line);background:white}
+.image-item.active{border:1px solid #75b5d0;box-shadow:0 0 0 1px #b8dbea}
+.image-item.unloaded{background:#f9fafb}
+.thumb-wrap{display:grid;place-items:center;width:100%;aspect-ratio:2/1;background:#14232d;border-radius:5px;overflow:hidden}
+.thumb-wrap canvas{width:100%;height:100%;display:block;cursor:pointer;touch-action:auto}
+.thumb-placeholder{font-size:11px;color:#c7d5df;text-align:center;padding:6px;line-height:1.35}
+.thumb-meta{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:6px}
+.image-item .name{font-size:11px;font-weight:700}
+.thumb-state{font-size:10px;margin-top:4px;display:block;color:var(--muted)}
+.thumb-state.done{color:var(--green);font-weight:700}
+.thumb-state.active{color:var(--blue);font-weight:650}
+.list-info{padding:9px 11px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line);line-height:1.4}
+@media(max-width:900px){.image-list{max-height:152px;gap:6px}.image-item{width:145px;min-width:145px;align-self:flex-start}.action-group+.action-group{border-left:0;padding-left:0}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="mark">D</div><div><strong>DentVision</strong><small>Công cụ gán nhãn ảnh X-quang</small></div></div>
+  <div class="top-actions">
+    <button id="profileBtn" class="profile-btn" title="Tên người gán nhãn. Bấm để đổi hồ sơ.">Người làm: Chưa nhập tên</button>
+    <div class="action-group"><span class="action-group-label">Ảnh</span>
+      <button id="openFolder" class="primary" title="Chọn thư mục Images chứa toàn bộ ảnh X-quang">Chọn bộ ảnh</button>
+      <button id="openFiles" title="Thêm một hoặc nhiều ảnh mà không xóa ảnh cũ">＋ Thêm ảnh lẻ</button>
+    </div>
+    <div class="action-group"><span class="action-group-label">Bài làm</span>
+      <button id="importBtn" title="Mở JSON đã lưu để tiếp tục gán nhãn">Mở bài đã lưu</button>
+      <button id="exportBtn" disabled title="Lưu toàn bộ nhãn và tọa độ JSON để sao lưu hoặc gửi nộp">Lưu JSON</button>
+      <button id="csvBtn" disabled title="Tải bảng tổng hợp số răng và FDI để gửi người phụ trách">Tải CSV</button>
+    </div>
+  </div>
+  <input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple hidden>
+  <input type="file" id="folder" webkitdirectory multiple hidden>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+</header>
+<dialog id="profileDialog" class="profile-dialog" aria-labelledby="profileTitle">
+ <form id="profileForm" class="profile-inner">
+  <div class="brand"><div class="mark">D</div><strong>DentVision</strong></div>
+  <h2 id="profileTitle">Bắt đầu gán nhãn</h2>
+  <p>Nhập họ tên hoặc mã người thực hiện. Tiến độ sẽ được lưu riêng theo tên trên trình duyệt này.</p>
+  <label for="profileName">Tên người gán nhãn</label>
+  <input id="profileName" required maxlength="64" autocomplete="off" placeholder="VD: Nguyễn Kim Bảo Anh">
+  <p class="subtle" style="margin:10px 0 0;font-size:12px">Đây là hồ sơ offline, không phải tài khoản có mật khẩu. Không cần cung cấp email hay thông tin cá nhân khác.</p>
+  <div class="profile-actions"><button id="profileCancel" type="button" class="hidden">Hủy</button><button class="primary" type="submit">Bắt đầu</button></div>
+  <p id="profileError" class="subtle" role="alert" style="margin:10px 0 0;color:#a33138"></p>
+ </form>
+</dialog>
+<main class="wrap">
+  <div class="banner"><strong id="progressText">0 / 0 ảnh hoàn tất</strong><div class="progress"><span id="bar"></span></div><span class="subtle" id="totalText">Chưa có ảnh</span><span class="save-hint" id="saveHint">Chưa lưu</span><span class="status" id="status" role="status" aria-live="polite">Ảnh được xử lý trên máy này, không tải lên mạng.</span></div>
+  <div class="layout">
+    <section class="panel left"><div class="panel-title">Danh sách ảnh</div><div class="list-info" id="listInfo">Chọn bộ ảnh hoặc thêm ảnh lẻ.</div><div id="imageList" class="image-list"><p class="subtle" style="padding:8px">Chọn thư mục Images để bắt đầu.</p></div></section>
+    <section class="panel">
+      <div class="main-header"><strong id="currentName">Chưa chọn ảnh</strong><div class="nav"><button id="prev" disabled title="Ảnh trước">←</button><button id="next" disabled title="Ảnh sau">→</button></div></div>
+      <div class="toolbar">
+        <button data-mode="point" class="mode active" title="Bấm vào giữa răng">Điểm</button><button data-mode="bbox" class="mode" title="Kéo khung bao quanh răng">Hộp</button><button data-mode="polygon" class="mode" title="Bấm các đỉnh đường viền răng">Đường viền</button><span class="sep"></span>
+        <button id="zoomOut" disabled title="Thu nhỏ">−</button><span class="zoom-label" id="zoomVal">100%</span><button id="zoomIn" disabled title="Phóng to">＋</button><button id="fit" disabled>Vừa ảnh</button><span class="sep"></span>
+        <button id="undo" disabled>Hoàn tác</button><button id="finishPoly" class="primary hidden" disabled>Đóng viền</button><button id="cancelPoly" class="hidden">Hủy viền</button>
+      </div>
+      <div class="viewport" id="viewport">
+        <div class="empty" id="empty"><div><strong>Chưa có ảnh X-quang</strong>Giải nén bộ ảnh, bấm Chọn bộ ảnh rồi chọn thư mục Images.<br><button id="emptyOpen" class="primary">Chọn bộ ảnh</button></div></div>
+        <div id="holder" class="canvas-holder hidden"><canvas id="canvas"></canvas></div>
+      </div>
+      <div class="viewer-bottom"><strong id="instruction">1. Chọn ảnh &nbsp; 2. Chọn số FDI &nbsp; 3. Bấm lên răng</strong><label class="check"><input type="checkbox" id="showLabels" checked> Hiện số răng</label></div>
+    </section>
+    <aside class="panel right">
+      <div class="panel-title">Gán nhãn FDI</div>
+      <div class="side-body">
+        <div class="caption">Răng vĩnh viễn · phải/trái của bệnh nhân</div>
+        <div class="fdigroup" id="fdi"></div>
+        <button class="unknown" id="unknown">Không rõ số FDI</button>
+        <div class="selected-box"><strong id="selectedText">Chưa chọn răng</strong><span id="modeText">Điểm</span></div>
+        <label class="check"><input type="checkbox" id="uncertain"> Chưa chắc chắn về nhãn này</label>
+        <div class="metric-row"><div class="metric"><b id="countAll">0</b><small>Đã đánh dấu</small></div><div class="metric"><b id="countKnown">0</b><small>Có số FDI</small></div><div class="metric"><b id="countUnclear">0</b><small>Cần kiểm tra</small></div></div>
+        <div class="caption">Các răng đã đánh dấu</div><div class="annotations" id="annotations"><span class="subtle">Chưa có nhãn.</span></div>
+        <label class="caption" for="note">Ghi chú ảnh (răng thiếu, khó quan sát…)</label><textarea class="notes" id="note" disabled placeholder="Ghi những điểm chưa chắc chắn; không cần chẩn đoán."></textarea>
+        <button id="complete" class="finish primary" disabled>Đánh dấu đã hoàn tất ảnh</button><div class="submission-hint">Sau khi làm đủ ảnh, tải cả JSON và CSV để nộp. JSON chứa tọa độ; CSV là bảng tổng hợp.</div>
+      </div>
+    </aside>
+  </div>
+  <details class="panel guide" open><summary>Hướng dẫn làm bài</summary><ol>
+    <li><b>Nhập tên:</b> nhập tên người gán nhãn và dùng đúng tên đó khi làm tiếp.</li>
+    <li><b>Chọn ảnh:</b> Bấm Chọn bộ ảnh và chọn thư mục Images để mở đủ 20 ảnh. Hoặc dùng Thêm ảnh lẻ; mỗi lần thêm vẫn giữ các ảnh đã mở. Bấm thumbnail bên trái để xem hoặc chỉnh lại ảnh. Không tải ảnh lên mạng.</li>
+    <li><b>Chọn số FDI:</b> chọn đúng răng vĩnh viễn theo hệ thống FDI, xác định phải/trái của bệnh nhân, đối chiếu ký hiệu hướng trên phim nếu có. Nếu chưa rõ số, dùng “Không rõ số FDI”.</li>
+    <li><b>Gán nhãn:</b> ở chế độ Điểm, bấm một lần vào giữa mỗi răng hiện diện. Ở chế độ Hộp, kéo để bao quanh răng. Nếu được yêu cầu segmentation, chọn Đường viền, bấm nhiều đỉnh dọc chu vi răng rồi bấm Đóng viền; số FDI sẽ hiện trong vùng đã khoanh. Không gán răng không nhìn thấy; ghi chú các trường hợp nghi ngờ.</li>
+    <li><b>Chuyển ảnh:</b> đánh dấu đã hoàn tất, rồi chuyển sang ảnh tiếp theo. Nếu chưa chắc chắn, bật ô đánh dấu trước khi vẽ hoặc sửa bằng nút “?” ở danh sách nhãn.</li>
+    <li><b>Lưu tiến độ:</b> mỗi nhãn được tự lưu trên trình duyệt nếu trình duyệt cho phép. Bấm Lưu JSON sau mỗi ảnh hoặc cuối buổi để sao lưu. Để tiếp tục, nhập đúng tên, chọn lại đủ ảnh; nếu cần, dùng Mở bài đã lưu để mở JSON. Khi làm xong, gửi cả JSON và CSV.</li>
+  </ol><div class="notice">Chỉ dùng để học tập và nghiên cứu. Nhãn chưa được chuyên gia kiểm chứng và không dùng làm kết luận lâm sàng. Ảnh do người dùng tự cung cấp; không có ảnh hoặc nhãn gốc nhúng sẵn.</div></details>
+  <div class="foot">DentVision v1.3 · Annotation pilot · Tọa độ xuất theo pixel ảnh gốc</div>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const cv=$("canvas"), ctx=cv.getContext("2d");
+const FDI=[...Array(8)].map((_,i)=>18-i).concat([...Array(8)].map((_,i)=>21+i),[...Array(8)].map((_,i)=>48-i),[...Array(8)].map((_,i)=>31+i));
+let images=[], records={}, index=-1, img=null, imageEpoch=0, selected=null, mode="point", zoom=1, draft=[], drag=null, selectedAnnotation=null, storageOK=true;
+const PROFILE_STORAGE="dentvision.annotation.v1.profile.";
+const LAST_PROFILE="dentvision.annotation.v1.last_name";
+let annotatorName="",lastSaved="";
+function normalizeName(value){return String(value??"").trim().replace(/\s+/g," ").slice(0,64);}
+function profileKey(name){return PROFILE_STORAGE+encodeURIComponent(normalizeName(name).toLocaleLowerCase("vi"));}
+function annotatorSlug(name){return normalizeName(name).normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"")||"annotator";}
+function showProfile(){
+ const d=$("profileDialog");
+ $("profileName").value=annotatorName;
+ if(!annotatorName){try{$("profileName").value=localStorage.getItem(LAST_PROFILE)||"";}catch(e){}}
+ $("profileCancel").classList.toggle("hidden",!annotatorName);
+ $("profileError").textContent="";
+ if(!d.open)d.showModal();
+ $("profileName").focus();
+}
+function switchProfile(name){
+ name=normalizeName(name);if(!name)return false;
+ if(annotatorName&&profileKey(name)===profileKey(annotatorName)){$("profileDialog").close();return true;}
+ if(annotatorName){
+  if(draft.length){$("profileError").textContent="Hãy đóng hoặc hủy đường viền đang vẽ trước khi đổi tên.";return false;}
+  if(!confirm("Đổi người gán nhãn? Nên lưu JSON của phiên hiện tại trước. Tiếp tục?"))return false;
+  saveLocal();
+ }
+ let restored={},stored=null,canStore=true;
+ try{stored=localStorage.getItem(profileKey(name));}catch(e){canStore=false;}
+ if(stored){try{restored=sanitizeData(JSON.parse(stored));}catch(e){$("profileError").textContent="Tiến độ lưu cục bộ không đọc được. Dữ liệu cũ vẫn được giữ; hãy dùng tên khác và file JSON sao lưu nếu có.";return false;}}
+ images.forEach(i=>URL.revokeObjectURL(i.url));images=[];records=restored;index=-1;img=null;imageEpoch++;selected=null;selectedAnnotation=null;draft=[];drag=null;zoom=1;mode="point";annotatorName=name;lastSaved="";
+ $("holder").classList.add("hidden");$("empty").classList.remove("hidden");
+ $("uncertain").checked=false;$("profileBtn").textContent="Người làm: "+name;
+ try{localStorage.setItem(LAST_PROFILE,name);storageOK=canStore;}catch(e){storageOK=false;}
+ $("profileDialog").close();update();
+ say(Object.keys(restored).length?"Đã tải tiến độ theo tên. Chọn lại đủ bộ ảnh để tiếp tục.":"Chào "+name+"! Chọn thư mục Images để bắt đầu.");
+ return true;
+}
+function emptyRecord(name){return {image_id:name.replace(/\.[^.]+$/,""),file_name:name,width:null,height:null,complete:false,note:"",annotations:[]};}
+function sanitizeData(data){
+  if(!data || data.schema_version!=="dentvision-1.0" || !Array.isArray(data.images))throw new Error("Không đúng định dạng DentVision JSON.");
+  const result={};
+  for(const r of data.images){
+    if(!r||typeof r.file_name!=="string"||!Array.isArray(r.annotations)||!r.file_name.match(/\.(png|jpe?g|webp)$/i))throw new Error("Tên ảnh hoặc annotation không hợp lệ.");
+    if(Object.prototype.hasOwnProperty.call(result,r.file_name))throw new Error("Tên ảnh bị trùng.");
+    const clean=emptyRecord(r.file_name);
+    clean.width=Number.isFinite(r.width)&&r.width>0?r.width:null;clean.height=Number.isFinite(r.height)&&r.height>0?r.height:null;
+    clean.complete=!!r.complete;clean.note=typeof r.note==="string"?r.note:"";
+    let seen=new Set();
+    const validPoint=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[1]>=0&&(!clean.width||p[0]<=clean.width)&&(!clean.height||p[1]<=clean.height);
+    clean.annotations=r.annotations.map((a,i)=>{
+      if(!a || (a.fdi!==null&&!FDI.includes(a.fdi)) || (a.fdi!==null&&seen.has(a.fdi)))throw new Error("Nhãn FDI sai hoặc trùng trong "+r.file_name);
+      if(a.fdi!==null)seen.add(a.fdi);
+      let g=a.geometry;
+      if(a.type==="point"&&!validPoint(g))throw new Error("Điểm không hợp lệ.");
+      if(a.type==="bbox"&&(!Array.isArray(g)||g.length!==4||!g.every(Number.isFinite)||g[2]<=0||g[3]<=0||!validPoint([g[0],g[1]])||!validPoint([g[0]+g[2],g[1]+g[3]])))throw new Error("Hộp không hợp lệ.");
+      if(a.type==="polygon"&&(!Array.isArray(g)||g.length<3||!g.every(validPoint)))throw new Error("Đường viền không hợp lệ.");
+      if(!["point","bbox","polygon"].includes(a.type))throw new Error("Chế độ nhãn không hợp lệ.");
+      return {id:"a"+(i+1),fdi:a.fdi,type:a.type,geometry:g,uncertain:!!a.uncertain||a.fdi===null};
+    });
+    result[r.file_name]=clean;
+  }return result;
+}
+function pack(){const list=Object.values(records).sort((a,b)=>a.file_name.localeCompare(b.file_name,undefined,{numeric:true}));return {schema_version:"dentvision-1.0",project:"DentVision",annotator_name:annotatorName,exported_at:new Date().toISOString(),coordinate_system:"pixel coordinates in original image; top-left origin; bbox=[x,y,width,height]; polygon=[[x,y],...]",images:list.map(r=>({...r,annotator_name:annotatorName,tooth_count:r.annotations.length,known_fdi_count:r.annotations.filter(a=>a.fdi!==null).length,needs_review_count:r.annotations.filter(a=>a.uncertain||a.fdi===null).length}))};}
+function updateSaveHint(){
+ $("saveHint").textContent=!annotatorName?"Chưa nhập tên":!storageOK?"Không tự lưu được · lưu JSON":lastSaved?"✓ Tự lưu "+lastSaved:"Tự lưu khi gán nhãn";
+ $("saveHint").classList.toggle("warn",!storageOK);
+}
+function saveLocal(){if(!annotatorName)return;try{localStorage.setItem(profileKey(annotatorName),JSON.stringify(pack()));storageOK=true;lastSaved=new Date().toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit",second:"2-digit"});}catch(e){storageOK=false;}updateSaveHint();}
+function say(t){$("status").textContent=t;}
+function rec(){return index>=0?records[images[index].name]:null;}
+function modeName(m){return {point:"Điểm",bbox:"Hộp",polygon:"Đường viền"}[m];}
+function createFDI(){
+ const qs=[["Hàm trên · phải",18,17,16,15,14,13,12,11],["Hàm trên · trái",21,22,23,24,25,26,27,28],["Hàm dưới · phải",48,47,46,45,44,43,42,41],["Hàm dưới · trái",31,32,33,34,35,36,37,38]];
+ qs.forEach(q=>{const div=document.createElement("div");div.className="quadrant";const title=document.createElement("div");title.className="quadrant-label";title.textContent=q[0];div.append(title);const grid=document.createElement("div");grid.className="teeth";q.slice(1).forEach(n=>{const b=document.createElement("button");b.className="tooth";b.dataset.fdi=n;b.textContent=n;b.onclick=()=>choose(n);grid.append(b);});div.append(grid);$("fdi").append(div);});
+}
+function choose(n){
+ if(draft.length){say("Đóng hoặc hủy đường viền đang vẽ trước khi chọn răng khác.");return;}
+ selected=n; selectedAnnotation=null; $("uncertain").checked=n==="unknown";
+ const r=rec();if(r&&n!=="unknown"){const found=r.annotations.find(a=>a.fdi===n);if(found){selectedAnnotation=found.id;say("Răng "+n+" đã được gán nhãn. Xóa nhãn cũ nếu muốn vẽ lại.");}}
+ update();draw();
+}
+function setMode(m){if(draft.length){say("Hãy đóng hoặc hủy đường viền trước khi đổi chế độ.");return;} mode=m;drag=null;update();draw();}
+// Keep small, in-memory image previews. Only the annotation JSON persists between sessions.
+let thumbQueue=Promise.resolve();
+function getThumbnail(entry){
+ if(entry.thumbnail)return Promise.resolve(entry.thumbnail);
+ if(entry.thumbPromise)return entry.thumbPromise;
+ entry.thumbPromise=thumbQueue.then(()=>new Promise(resolve=>{
+  const source=new Image();
+  source.onload=()=>{
+   const thumb=document.createElement("canvas"),W=320,H=160;
+   thumb.width=W;thumb.height=H;const sw=source.naturalWidth,sh=source.naturalHeight;
+   const factor=Math.min(W/sw,H/sh),dw=sw*factor,dh=sh*factor,dx=(W-dw)/2,dy=(H-dh)/2;
+   const tctx=thumb.getContext("2d");tctx.fillStyle="#14232d";tctx.fillRect(0,0,W,H);tctx.drawImage(source,dx,dy,dw,dh);
+   entry.thumbnail={canvas:thumb,sw,sh,factor,dx,dy};
+   resolve(entry.thumbnail);
+  };
+  source.onerror=()=>resolve(null);source.src=entry.url;
+ }));
+ thumbQueue=entry.thumbPromise.catch(()=>null);
+ return entry.thumbPromise;
+}
+function drawThumbnail(canvas,thumb,r){
+ const t=canvas.getContext("2d");canvas.width=320;canvas.height=160;t.clearRect(0,0,320,160);
+ if(!thumb){t.fillStyle="#14232d";t.fillRect(0,0,320,160);return;}
+ t.drawImage(thumb.canvas,0,0);
+ if((r.width&&r.width!==thumb.sw)||(r.height&&r.height!==thumb.sh))return;
+ const pos=p=>[thumb.dx+p[0]*thumb.factor,thumb.dy+p[1]*thumb.factor];
+ for(const a of r.annotations){
+  const color=a.uncertain?"#ffba68":"#38efbc";t.fillStyle=color;t.strokeStyle=color;t.lineWidth=1.6;
+  if(a.type==="point"){const [x,y]=pos(a.geometry);t.beginPath();t.arc(x,y,3.3,0,Math.PI*2);t.fill();}
+  else if(a.type==="bbox"){const g=a.geometry,[x,y]=pos(g);t.strokeRect(x,y,g[2]*thumb.factor,g[3]*thumb.factor);}
+  else if(a.type==="polygon"){t.beginPath();a.geometry.forEach((p,i)=>i?t.lineTo(...pos(p)):t.moveTo(...pos(p)));t.closePath();t.stroke();}
+ }
+}
+function renderImageList(){
+ const el=$("imageList"),scrollTop=el.scrollTop,scrollLeft=el.scrollLeft;
+ const list=Object.values(records).sort((a,b)=>a.file_name.localeCompare(b.file_name,undefined,{numeric:true}));
+ $("listInfo").textContent=images.length+"/"+list.length+" ảnh đang mở · Bấm thumbnail để chuyển ảnh";
+ el.replaceChildren();
+ if(!list.length){const p=document.createElement("p");p.className="subtle";p.textContent="Bấm Chọn bộ ảnh để nạp thư mục Images.";p.style.padding="8px";el.append(p);return;}
+ for(const r of list){
+  const j=images.findIndex(i=>i.name===r.file_name),entry=images[j],active=j===index&&j>=0;
+  const b=document.createElement("button");b.className="image-item"+(active?" active":"")+(entry?"":" unloaded");
+  const wrap=document.createElement("div");wrap.className="thumb-wrap";
+  if(entry){
+   const canvas=document.createElement("canvas");canvas.width=320;canvas.height=160;canvas.setAttribute("aria-label","Ảnh xem trước "+r.file_name);wrap.append(canvas);
+   if(entry.thumbnail)drawThumbnail(canvas,entry.thumbnail,r);
+   else{drawThumbnail(canvas,null,r);getThumbnail(entry).then(thumb=>{if(canvas.isConnected)drawThumbnail(canvas,thumb,r);}).catch(()=>{});}
+  }else{const placeholder=document.createElement("span");placeholder.className="thumb-placeholder";placeholder.textContent="Nạp lại ảnh để xem";wrap.append(placeholder);}
+  const meta=document.createElement("div");meta.className="thumb-meta";
+  const n=document.createElement("span");n.className="name";n.textContent=r.file_name;
+  const cnt=document.createElement("span");cnt.className="count";cnt.textContent=r.annotations.length+" răng";
+  if(r.complete)cnt.classList.add("complete");meta.append(n,cnt);
+  const state=document.createElement("span");state.className="thumb-state"+(r.complete?" done":r.annotations.length?" active":"");
+  state.textContent=r.complete?"✓ Đã hoàn tất":r.annotations.length?"Đang làm":"Chưa làm";
+  b.append(wrap,meta,state);b.onclick=()=>{if(j>=0)navigate(j);else{say("Hãy nạp lại "+r.file_name+" hoặc chọn bộ ảnh Images để mở tiếp.");$("files").click();}};
+  el.append(b);
+ }
+ el.scrollTop=scrollTop;el.scrollLeft=scrollLeft;
+}
+function update(){
+ updateSaveHint();
+ const r=rec();const a=r?r.annotations:[],allRecords=Object.values(records),done=allRecords.filter(i=>i.complete).length;
+ $("progressText").textContent=done+" / "+allRecords.length+" ảnh hoàn tất";
+ $("bar").style.width=allRecords.length?100*done/allRecords.length+"%":"0%";
+ $("totalText").textContent=allRecords.length?allRecords.reduce((s,i)=>s+i.annotations.length,0)+" nhãn trên toàn bộ ảnh":"Chưa có ảnh";
+ $("currentName").textContent=r?(index+1)+" / "+images.length+" · "+r.file_name:"Chưa chọn ảnh";
+ $("prev").disabled=index<=0;$("next").disabled=index<0||index>=images.length-1;
+ ["zoomOut","zoomIn","fit"].forEach(id=>$(id).disabled=!img);
+ $("zoomVal").textContent=Math.round(zoom*100)+"%";
+ $("undo").disabled=!a.length&&!draft.length;
+ $("exportBtn").disabled=!annotatorName||!Object.keys(records).length;$("csvBtn").disabled=!annotatorName||!Object.keys(records).length;
+ document.querySelectorAll(".mode").forEach(b=>b.classList.toggle("active",b.dataset.mode===mode));
+ $("finishPoly").classList.toggle("hidden",mode!=="polygon");$("cancelPoly").classList.toggle("hidden",mode!=="polygon");
+ $("finishPoly").disabled=draft.length<3;$("cancelPoly").disabled=!draft.length;
+ $("modeText").textContent=modeName(mode);
+ $("selectedText").textContent=selected===null?"Chưa chọn răng":selected==="unknown"?"Không rõ FDI":"Răng "+selected;
+ $("unknown").classList.toggle("selected",selected==="unknown");$("unknown").disabled=!r;
+ document.querySelectorAll(".tooth").forEach(b=>{let n=Number(b.dataset.fdi);b.classList.toggle("selected",n===selected);b.classList.toggle("marked",a.some(x=>x.fdi===n));b.disabled=!r;});
+ $("countAll").textContent=a.length;$("countKnown").textContent=a.filter(x=>x.fdi!==null).length;$("countUnclear").textContent=a.filter(x=>x.uncertain||x.fdi===null).length;
+ $("note").disabled=!r;$("complete").disabled=!r||!img;$("complete").classList.toggle("done",!!r?.complete);$("complete").textContent=r?.complete?"✓ Đã hoàn tất · bấm để mở lại":"Đánh dấu đã hoàn tất ảnh";
+ $("instruction").textContent=!r?"1. Chọn ảnh  2. Chọn số FDI  3. Bấm lên răng":selected===null?"Chọn số FDI ở bên phải":mode==="point"?"Bấm vào giữa răng đã chọn":mode==="bbox"?"Kéo chuột bao quanh răng":"Bấm dọc viền răng · sau đó bấm Đóng viền";
+ if(document.activeElement!==$("note"))$("note").value=r?r.note:"";
+ renderImageList();
+ $("annotations").replaceChildren();
+ if(!a.length){const s=document.createElement("span");s.className="subtle";s.textContent="Chưa có nhãn."; $("annotations").append(s);}
+ a.forEach(x=>{
+  const div=document.createElement("div");div.className="annotation"+(x.uncertain?" uncertain":"")+(x.id===selectedAnnotation?" selected-row":"");
+  const lab=document.createElement("span");lab.className="label";const dot=document.createElement("span");dot.className="dot";const tx=document.createElement("span");tx.textContent=(x.fdi===null?"Không rõ":x.fdi)+" · "+modeName(x.type);lab.append(dot,tx);
+  lab.onclick=()=>{selectedAnnotation=x.id;update();draw();};
+  const unsure=document.createElement("button");unsure.textContent=x.uncertain?"? ✓":"?";unsure.title="Bật/tắt cần kiểm tra";unsure.onclick=()=>{x.uncertain=x.fdi===null?true:!x.uncertain;r.complete=false;changed();};
+  const del=document.createElement("button");del.className="danger";del.textContent="Xóa";del.onclick=()=>{r.annotations=r.annotations.filter(i=>i.id!==x.id);r.complete=false;selectedAnnotation=null;changed();};div.append(lab,unsure,del);$("annotations").append(div);
+ });
+}
+function changed(msg){saveLocal();update();draw();if(msg)say(msg+(storageOK?"":" · Hãy lưu JSON để giữ tiến độ."));}
+function navigate(j){
+ if(j<0||j>=images.length)return;if(draft.length&&!confirm("Hủy đường viền chưa đóng để chuyển ảnh?"))return;
+ index=j;draft=[];drag=null;selected=null;selectedAnnotation=null;zoom=1;img=null;$("uncertain").checked=false;const my=++imageEpoch;const file=images[j],r=records[file.name];
+ $("holder").classList.add("hidden");$("empty").classList.remove("hidden");update();
+ const im=new Image();im.onload=()=>{
+ if(my!==imageEpoch)return;
+ if(r.width!==null&&(r.width!==im.naturalWidth||r.height!==im.naturalHeight)){say("Kích thước ảnh không khớp JSON đã lưu: "+file.name+". Hãy chọn đúng ảnh.");return;}
+ img=im;r.width=im.naturalWidth;r.height=im.naturalHeight;cv.width=r.width;cv.height=r.height;$("holder").classList.remove("hidden");$("empty").classList.add("hidden");$("viewport").scrollTop=0;$("viewport").scrollLeft=0;resize();changed("Đã mở "+file.name);
+ };im.onerror=()=>{if(my===imageEpoch)say("Không đọc được ảnh "+file.name);};im.src=file.url;
+}
+function loadFiles(list){
+ if(!annotatorName){showProfile();return;}
+ const fs=Array.from(list).filter(f=>/\.(png|jpe?g|webp)$/i.test(f.name)).sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+ if(!fs.length){say("Không tìm thấy ảnh PNG/JPG/WEBP.");return;}
+ if(new Set(fs.map(f=>f.name)).size!==fs.length){say("Có ảnh trùng tên. Chọn một thư mục Images duy nhất.");return;}
+ const already=new Set(images.map(i=>i.name)),extras=fs.filter(f=>!already.has(f.name));
+ if(!extras.length){say("Các ảnh đã có trong danh sách, không nạp trùng.");return;}
+ if(draft.length&&!confirm("Hủy đường viền đang vẽ để thêm ảnh?"))return;
+ draft=[];drag=null;
+ const previouslyOpen=images[index]?.name;
+ for(const f of extras){images.push({name:f.name,url:URL.createObjectURL(f)});if(!records[f.name])records[f.name]=emptyRecord(f.name);}
+ images.sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+ // If one new image was added, open it. For a batch, keep the existing
+ // current image (if any), otherwise open the first image in the batch.
+ const target=extras.length===1?extras[0].name:(previouslyOpen||extras[0].name);
+ navigate(images.findIndex(i=>i.name===target));
+ saveLocal();update();say("Đã thêm "+extras.length+" ảnh · Tổng cộng "+images.length+" ảnh đang mở. Giữ nguyên các nhãn cũ.");
+}
+function resize(){if(!img)return;const fit=Math.max(100,$("viewport").clientWidth-21);cv.style.width=Math.round(fit*zoom)+"px";cv.style.height=Math.round(fit*zoom*cv.height/cv.width)+"px";draw();}
+function getPos(e){const rect=cv.getBoundingClientRect();return [Math.round(Math.min(cv.width,Math.max(0,(e.clientX-rect.left)*cv.width/rect.width))*100)/100,Math.round(Math.min(cv.height,Math.max(0,(e.clientY-rect.top)*cv.height/rect.height))*100)/100];}
+// Label anchors are display-only. Annotation geometry and export schema are unchanged.
+const anchorCache=new WeakMap();
+function signedPolygonDistance(x,y,g){
+ let inside=false,min2=Infinity;
+ for(let i=0,j=g.length-1;i<g.length;j=i++){
+  const [ax,ay]=g[j], [bx,by]=g[i],dx=bx-ax,dy=by-ay;
+  if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)inside=!inside;
+  const len2=dx*dx+dy*dy,t=len2?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/len2)):0;
+  const ex=x-(ax+t*dx),ey=y-(ay+t*dy);min2=Math.min(min2,ex*ex+ey*ey);
+ }
+ return (inside?1:-1)*Math.sqrt(min2);
+}
+function polygonAnchor(g){
+ if(anchorCache.has(g))return anchorCache.get(g);
+ let area2=0,cx=0,cy=0;
+ for(let i=0;i<g.length;i++){const a=g[i],b=g[(i+1)%g.length],v=a[0]*b[1]-b[0]*a[1];area2+=v;cx+=(a[0]+b[0])*v;cy+=(a[1]+b[1])*v;}
+ let best=Math.abs(area2)>1e-9?[cx/(3*area2),cy/(3*area2)]:g[0].slice();
+ let score=signedPolygonDistance(best[0],best[1],g);
+ // Concave outlines (e.g. a molar with separate roots) can have a centroid
+ // outside their mask. Choose a safe point inside a horizontal cross-section,
+ // preferring the greatest clearance from the outline.
+ if(score<=0){
+  const ys=[...new Set(g.map(p=>p[1]))].sort((a,b)=>a-b);
+  for(let k=0;k<ys.length-1;k++){
+   const y=(ys[k]+ys[k+1])/2, xs=[];
+   for(let i=0,j=g.length-1;i<g.length;j=i++){
+    const a=g[j],b=g[i];if((a[1]>y)!==(b[1]>y))xs.push(a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1]));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let i=0;i+1<xs.length;i+=2){const x=(xs[i]+xs[i+1])/2,d=signedPolygonDistance(x,y,g);if(d>score){score=d;best=[x,y];}}
+  }
+ }
+ anchorCache.set(g,best);return best;
+}
+function paintLabel(x,y,t,color,scale,centered=false){
+ ctx.save();
+ const font=(centered?12:13)*scale,p=3*scale,h=(centered?16:19)*scale;
+ ctx.font="bold "+Math.max(1,Math.round(font))+"px system-ui";
+ const w=ctx.measureText(t).width+2*p;
+ let left=centered?x-w/2:x, top=centered?y-h/2:y-h;
+ left=Math.max(0,Math.min(cv.width-w,left));top=Math.max(0,Math.min(cv.height-h,top));
+ ctx.fillStyle=centered?"#071621d9":"#071621e9";ctx.fillRect(left,top,w,h);
+ ctx.fillStyle=color;ctx.textBaseline="middle";ctx.textAlign="center";ctx.fillText(t,left+w/2,top+h/2);
+ ctx.restore();
+}
+function draw(){
+ if(!img)return;ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0);const scale=cv.width/Math.max(1,cv.clientWidth);const r=rec();const show=$("showLabels").checked;
+ const labels=[];
+ r.annotations.forEach(a=>{
+  const c=a.uncertain?"#ffb44a":"#38efbc",sel=a.id===selectedAnnotation;ctx.strokeStyle=c;ctx.fillStyle=c;ctx.lineWidth=(sel?3:1.8)*scale;ctx.setLineDash(a.uncertain?[5*scale,3*scale]:[]);
+  let x,y,g=a.geometry;
+  if(a.type==="point"){[x,y]=g;ctx.beginPath();ctx.arc(x,y,5*scale,0,2*Math.PI);ctx.fill();ctx.strokeStyle="#071621";ctx.lineWidth=1.2*scale;ctx.stroke();y-=14*scale;}
+  else if(a.type==="bbox"){x=g[0]+g[2]/2;y=g[1]+g[3]/2;ctx.strokeRect(...g);}
+  else{[x,y]=polygonAnchor(g);ctx.beginPath();g.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.save();ctx.globalAlpha=.16;ctx.fill();ctx.restore();ctx.stroke();}
+  ctx.setLineDash([]);
+  if(show)labels.push({x,y,t:(a.fdi===null?"?":String(a.fdi))+(a.uncertain&&a.fdi!==null?" ?":""),c,centered:true,sel});
+ });
+ // Paint text after all outlines, so adjacent outlines cannot obscure labels.
+ labels.sort((a,b)=>Number(a.sel)-Number(b.sel)).forEach(l=>paintLabel(l.x,l.y,l.t,l.c,scale,l.centered));
+ if(drag){const a=drag.start,b=drag.end;ctx.strokeStyle="#61c8ff";ctx.lineWidth=2*scale;ctx.setLineDash([5*scale,3*scale]);ctx.strokeRect(Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));ctx.setLineDash([]);}
+ if(draft.length){ctx.strokeStyle="#61c8ff";ctx.fillStyle="#61c8ff";ctx.lineWidth=2*scale;ctx.beginPath();draft.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();draft.forEach(p=>{ctx.beginPath();ctx.arc(...p,3*scale,0,2*Math.PI);ctx.fill();});}
+}
+function canAnnotate(){const r=rec();if(!r||!img||!annotatorName)return false;if(selected===null){say("Chọn số răng FDI ở bên phải trước.");return false;}if(r.annotations.some(a=>a.fdi===selected)){say("Răng "+selected+" đã có nhãn. Xóa nhãn cũ để vẽ lại.");return false;}return true;}
+function addAnnotation(type,g){if(!canAnnotate())return;const r=rec(),fdi=selected==="unknown"?null:selected,uncertain=$("uncertain").checked||fdi===null;const id="a"+Date.now()+"_"+Math.random().toString(36).slice(2,7);
+ r.annotations.push({id,fdi,type,geometry:g,uncertain});r.complete=false;selected=null;selectedAnnotation=id;$("uncertain").checked=false;changed("Đã thêm nhãn "+(fdi===null?"chưa rõ FDI":fdi)+". Chọn răng tiếp theo.");
+}
+cv.addEventListener("pointerdown",e=>{if(e.button!==0||!canAnnotate())return;const p=getPos(e);if(mode==="point")addAnnotation("point",p);else if(mode==="polygon"){draft.push(p);update();draw();}else{drag={start:p,end:p};cv.setPointerCapture(e.pointerId);draw();}});
+cv.addEventListener("pointermove",e=>{if(drag){drag.end=getPos(e);draw();}});
+cv.addEventListener("pointerup",e=>{if(!drag)return;const a=drag.start,b=getPos(e);drag=null;const g=[Math.min(a[0],b[0]),Math.min(a[1],b[1]),Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1])];if(g[2]<3||g[3]<3){draw();say("Hộp quá nhỏ, hãy kéo lại.");return;}addAnnotation("bbox",g);});
+cv.addEventListener("pointercancel",()=>{drag=null;draw();});
+function finishPolygon(){if(draft.length<3)return;const g=draft.slice();draft=[];let area=0;g.forEach((p,i)=>{let q=g[(i+1)%g.length];area+=p[0]*q[1]-q[0]*p[1];});if(Math.abs(area)<6){draft=g;say("Viền chưa hợp lệ, hãy thêm điểm hoặc hủy.");update();draw();return;}addAnnotation("polygon",g);}
+function undo(){if(draft.length){draft.pop();update();draw();return;}const r=rec();if(!r||!r.annotations.length)return;const a=r.annotations.pop();r.complete=false;selectedAnnotation=null;changed("Đã hoàn tác nhãn "+(a.fdi??"chưa rõ")+".");}
+function download(text,filename,mime){const blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function dateName(){return new Date().toISOString().replace(/[:.]/g,"-").slice(0,19);}
+function csvQuote(v){let s=String(v??"");if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+$("openFiles").onclick=()=>$("files").click();$("openFolder").onclick=$("emptyOpen").onclick=()=>$("folder").click();
+$("files").onchange=e=>{loadFiles(e.target.files);e.target.value="";};
+$("folder").onchange=e=>{loadFiles(e.target.files);e.target.value="";};
+$("importBtn").onclick=()=>{if(!annotatorName){showProfile();return;}$("importFile").click();};
+$("importFile").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{if(!annotatorName){showProfile();return;}const raw=JSON.parse(await f.text()),incoming=sanitizeData(raw),owner=normalizeName(raw.annotator_name);
+  if(owner&&profileKey(owner)!==profileKey(annotatorName))throw new Error("JSON thuộc người khác: "+owner+". Đổi đúng hồ sơ trước khi mở.");
+  if(!owner&&!confirm("JSON phiên bản cũ chưa có tên. Xác nhận đây là bài của "+annotatorName+"?"))return;
+  if(Object.keys(records).length&&!confirm("Nạp lại JSON sẽ thay nhãn hiện có của các ảnh trùng tên. Tiếp tục?"))return;
+  if(images.length){const matched=images.filter(i=>incoming[i.name]);if(!matched.length)throw new Error("JSON không thuộc bộ ảnh đang mở.");for(const i of matched){const old=records[i.name],n=incoming[i.name];if(old.width&&n.width&&old.width!==n.width||old.height&&n.height&&old.height!==n.height)throw new Error("Sai kích thước "+i.name);}
+   Object.keys(incoming).forEach(name=>records[name]=incoming[name]);navigate(index);saveLocal();update();say("Đã mở lại "+matched.length+" ảnh từ JSON.");
+  }else{records=incoming;saveLocal();update();say("Đã nạp JSON. Chọn lại cùng bộ ảnh để tiếp tục.");}
+ }catch(err){say("Không mở được JSON: "+err.message);}
+};
+$("exportBtn").onclick=()=>{if(!annotatorName)return;if(draft.length)say("Lưu ý: đường viền chưa đóng không được xuất.");download(JSON.stringify(pack(),null,2),"DentVision_"+annotatorSlug(annotatorName)+"_annotations_"+dateName()+".json","application/json");};
+$("csvBtn").onclick=()=>{if(!annotatorName)return;const report=pack();const completeCount=report.images.filter(r=>r.complete).length;if(completeCount!==report.images.length&&!confirm("Mới hoàn tất "+completeCount+"/"+report.images.length+" ảnh đã chọn. Vẫn xuất CSV tạm?"))return;const headers=["annotator_name","image_id","file_name","complete","total_count","known_fdi_count","needs_review_count","fdi_numbers","note"];const rows=report.images.map(r=>[annotatorName,r.image_id,r.file_name,r.complete?"yes":"no",r.tooth_count,r.known_fdi_count,r.needs_review_count,r.annotations.filter(a=>a.fdi!==null).map(a=>a.fdi).sort((a,b)=>a-b).join(" "),r.note]);download("\uFEFF"+[headers,...rows].map(r=>r.map(csvQuote).join(",")).join("\r\n"),"DentVision_"+annotatorSlug(annotatorName)+"_summary_"+dateName()+".csv","text/csv;charset=utf-8");};
+$("prev").onclick=()=>navigate(index-1);$("next").onclick=()=>navigate(index+1);
+$("zoomIn").onclick=()=>{zoom=Math.min(4,zoom+.25);resize();update();};$("zoomOut").onclick=()=>{zoom=Math.max(.5,zoom-.25);resize();update();};$("fit").onclick=()=>{zoom=1;resize();update();};
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));$("unknown").onclick=()=>choose("unknown");
+$("undo").onclick=undo;$("finishPoly").onclick=finishPolygon;$("cancelPoly").onclick=()=>{draft=[];update();draw();say("Đã hủy đường viền.");};
+$("showLabels").onchange=draw;
+$("note").oninput=()=>{if(rec()){rec().note=$("note").value;saveLocal();}};
+$("complete").onclick=()=>{const r=rec();if(!r||!img)return;if(draft.length){say("Hãy đóng hoặc hủy đường viền trước.");return;}if(!r.complete&&!r.annotations.length&&!confirm("Ảnh chưa có nhãn nào. Vẫn đánh dấu hoàn tất?"))return;r.complete=!r.complete;changed(r.complete?"Đã hoàn tất "+r.file_name:"Đã mở lại "+r.file_name);};
+window.addEventListener("resize",resize);
+window.addEventListener("keydown",e=>{if($("profileDialog").open||e.target.matches("input,textarea,select"))return;if(e.key==="Escape"&&(draft.length||drag)){draft=[];drag=null;update();draw();}if(e.ctrlKey&&e.key.toLowerCase()==="z"){e.preventDefault();undo();}});
+$("profileBtn").onclick=showProfile;
+$("profileCancel").onclick=()=>$("profileDialog").close();
+$("profileForm").onsubmit=e=>{e.preventDefault();const name=normalizeName($("profileName").value);if(!name){$("profileError").textContent="Vui lòng nhập tên người gán nhãn.";return;}switchProfile(name);};
+$("profileDialog").addEventListener("cancel",e=>{if(!annotatorName)e.preventDefault();});
+createFDI();update();showProfile();
+</script>
+</body>
+</html>

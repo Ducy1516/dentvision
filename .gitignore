@@ -1,0 +1,17 @@
+data/
+models/
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+*.pt
+*.pth
+
+/data/
+/models/
+/results/
+*.zip
+.env
+.venv/
+__pycache__/
+.ipynb_checkpoints/
